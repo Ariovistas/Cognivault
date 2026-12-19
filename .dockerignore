@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.ruff_cache
+*.egg-info
+.cognivault
+frontend/node_modules
+cognivault/static
+docs/screenshots
+tests

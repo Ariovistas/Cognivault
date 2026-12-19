@@ -1,0 +1,30 @@
+# docker compose up --build                     ->  http://localhost:8000 (seeded demo library)
+# docker compose --profile ollama up --build    ->  also starts a local Ollama server for embeddings and answers
+services:
+  cognivault:
+    build: .
+    image: cognivault:local
+    ports:
+      - "127.0.0.1:8000:8000"   # published on loopback only
+    environment:
+      COGNIVAULT_SEED_DEMO: "1"
+      COGNIVAULT_ALLOWED_HOSTS: "localhost,127.0.0.1"
+      # Use the Ollama container instead of the built-in hashing embedder and extractive answers:
+      # COGNIVAULT_EMBEDDER: "ollama"
+      # COGNIVAULT_OLLAMA_URL: "http://ollama:11434"
+      # COGNIVAULT_GENERATOR: "llm"
+      # COGNIVAULT_LLM_BASE_URL: "http://ollama:11434/v1"
+      # COGNIVAULT_LLM_MODEL: "llama3.2:3b"
+    volumes:
+      - cognivault-data:/data
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ollama"]
+    volumes:
+      - ollama-models:/root/.ollama
+
+volumes:
+  cognivault-data:
+  ollama-models:

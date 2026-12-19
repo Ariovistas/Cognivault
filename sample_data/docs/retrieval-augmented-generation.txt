@@ -1,0 +1,14 @@
+Retrieval-Augmented Generation: Notes
+
+
+Retrieval-augmented generation is a technique in which a system first retrieves relevant passages from a document collection and then gives those passages to a language model, which writes an answer grounded in them. It reduces made-up answers because the model works from supplied evidence instead of memory alone.
+
+Lexical search ranks passages by matching words. BM25 is a lexical ranking function that rewards query terms that are frequent in a passage but rare across the collection, and it limits the effect of very long passages. Lexical search is strong on exact names, codes and numbers.
+
+Dense retrieval turns the query and each passage into embedding vectors and ranks passages by vector similarity, usually cosine similarity. It can match paraphrases that share meaning but not words, yet it may miss exact identifiers.
+
+Hybrid search runs lexical and dense retrieval together and merges their rankings. Reciprocal rank fusion merges ranked lists by giving each passage a score of one divided by sixty plus its rank in each list, and then adding those scores. Because it uses ranks rather than raw scores, it avoids comparing scales that do not match.
+
+A reranker is a second-stage model that reads the query and a candidate passage together and scores how relevant the passage is. It usually improves the top results but adds latency.
+
+Grounded answers should cite their sources. A good system checks that every quoted excerpt really appears in the cited passage, and it abstains when the retrieved evidence does not cover the question.
